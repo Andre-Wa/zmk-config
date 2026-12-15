@@ -1,6 +1,6 @@
 / {
     chosen {
-        zmk,kscan = &kscan0;
+        zmk,kscan = &kscan_custom;
         zmk,battery = &vbatt;
     };
 
@@ -8,12 +8,12 @@
         compatible = "zmk,battery-nrf-vddh";
     };
 
-    kscan0: kscan_0 {
+    kscan_custom: kscan_custom {
         compatible = "zmk,kscan-gpio-matrix";
         wakeup-source;
-        diode-direction = "row2col";
+        diode-direction = "col2row";
 
-        /* 4 Linhas (Laranja: 006, 008, 017, 020) */
+        /* Use este bloco se os 4 fios laranja foram soldados nos pinos 022..115 ou se os 12 azuis ficaram em 006..020 */
         row-gpios
             = <&gpio0 6  (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
             , <&gpio0 8  (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
@@ -21,7 +21,6 @@
             , <&gpio0 20 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
             ;
 
-        /* 12 Colunas (Azul: de cima para baixo) */
         col-gpios
             = <&gpio0 22 GPIO_ACTIVE_HIGH>
             , <&gpio0 24 GPIO_ACTIVE_HIGH>
