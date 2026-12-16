@@ -8,15 +8,6 @@
 #define RAISE  2
 #define ADJUST 3
 
-/ {
-    conditional_layers {
-        compatible = "zmk,conditional-layers";
-        tri_layer {
-            if-layers = <LOWER RAISE>;
-            then-layer = <ADJUST>;
-        };
-    };
-
 &kscan0 {
     diode-direction = "col2row";
 
@@ -42,6 +33,16 @@
         , <&gpio1 15 GPIO_ACTIVE_HIGH>
         ;
 };
+
+
+/ {
+    conditional_layers {
+        compatible = "zmk,conditional-layers";
+        tri_layer {
+            if-layers = <LOWER RAISE>;
+            then-layer = <ADJUST>;
+        };
+    };
 
     keymap {
         compatible = "zmk,keymap";
