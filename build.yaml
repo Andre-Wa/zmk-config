@@ -20,5 +20,5 @@
 ---
 include:
   - board: nice_nano_v2
-    shield: contra
+    shield: ortho48
     snippet: zmk-usb-logging
