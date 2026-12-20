@@ -29,6 +29,6 @@ include:
 #    artifact-name: ortho48_noble
   - board: nice_nano_v2
     shield: ortho48
-    cmake-args: -DCONFIG_ZMK_KSCAN_MATRIX_POLLING=y -DCONFIG_ZMK_CONFIG_BT_CTLR_TX_PWR_MINUS_8=y
+    cmake-args: -DCONFIG_ZMK_KSCAN_MATRIX_POLLING=y -DCONFIG_BT_CTLR_TX_PWR_MINUS_8=y
     artifact-name: ortho48_polling_blecap
 #    snippet: zmk-usb-logging
